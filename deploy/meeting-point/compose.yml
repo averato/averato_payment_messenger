@@ -1,0 +1,13 @@
+# A meeting point on its own (docs/MEETING_POINT.md): the messenger server in
+# APM_MODE=rv. No database, no accounts, nothing kept. Put it behind TLS
+# (nginx, Caddy, ...): phones only use wss:// meeting points.
+#   docker compose -f deploy/meeting-point/compose.yml up -d --build
+services:
+  meeting-point:
+    build: { context: ../.., dockerfile: deploy/Dockerfile }
+    environment:
+      APM_MODE: rv
+      DB_PORT: "5432"          # unused in this mode; the config file needs a number
+    ports:
+      - "127.0.0.1:${MEETING_POINT_PORT:-8590}:8590"
+    restart: unless-stopped

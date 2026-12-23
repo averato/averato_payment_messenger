@@ -1,0 +1,30 @@
+/* The eagent install page in the messenger's look (frontend/src/styles.css). */
+:root { --bg: #0c1529; --surface: #111c35; --raised: #1b2a4c; --line: #263a63; --text: #eef2ff; --muted: #a9b6d8;
+        --violet: #5a5df0; --teal: #33c4c4;
+        --font: 'Inter Variable', 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+        --font-head: 'Montserrat', 'Inter Variable', system-ui, sans-serif; --mono: ui-monospace, "SF Mono", Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 42rem; margin: 0 auto; padding: 14px 16px; }
+.logo { height: 26px; display: block; }
+.back { color: var(--muted); text-decoration: none; font-size: 14px; }
+main { max-width: 42rem; margin: 0 auto; padding: 0 16px 2rem; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 8px; margin: 0 0 14px; }
+.kicker { font: 600 11px/1.4 var(--font-head); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 6px; }
+h1 { font: 700 1.55rem/1.2 var(--font-head); margin: 0 0 10px; text-wrap: balance; }
+h2 { font: 700 1.1rem/1.3 var(--font-head); margin: 0 0 8px; }
+.lead { margin: 0 0 12px; }
+.note { border-left: 3px solid var(--teal); padding: 2px 0 2px 12px; color: var(--muted); }
+.have { color: var(--text); font-weight: 600; }
+.cmd { margin: 12px 0 10px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+       font: 13px/1.5 var(--mono); word-break: break-all; white-space: pre-wrap; user-select: all; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.button { font: 600 15px var(--font); padding: 10px 18px; border-radius: 12px; border: 0; cursor: pointer;
+          background: linear-gradient(135deg, var(--violet), var(--teal)); color: #fff; }
+.button.ghost { background: var(--raised); border: 1px solid var(--line); color: var(--text); }
+.button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+#status { min-height: 1.4rem; color: var(--teal); font-size: 14px; margin: 8px 0 0; }
+.small { color: var(--muted); font-size: 13px; }
+ol, ul { padding-left: 1.3rem; } li { margin: 6px 0; }
+a { color: var(--teal); } code { font-family: var(--mono); font-size: .9em; background: var(--raised); padding: 1px 5px; border-radius: 5px; }
+footer { max-width: 42rem; margin: 0 auto; padding: 0 16px 2rem; color: var(--muted); font-size: 13px; }

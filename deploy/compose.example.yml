@@ -1,0 +1,136 @@
+# An example deployment of the Averato Messenger (server, web app, database, STUN, routing). Copy it to
+# compose.yml, put the settings in .env (see the APM_* names below), and replace the example.org addresses.
+# Every secret comes from the environment; none belongs in this file.
+# Averato Messenger on one host: its database, the server, the web app, and
+# coturn as a STUN server only (it tells each phone its public address for a
+# direct call; it relays nothing: calls are direct, never through our servers).
+#   docker compose -p averato-messenger -f deploy/compose.yml --env-file deploy/.env up -d --build
+name: averato-messenger
+
+services:
+  messenger-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: averato_messenger
+      POSTGRES_USER: messenger
+      POSTGRES_PASSWORD: ${MESSENGER_DB_PASSWORD:?set MESSENGER_DB_PASSWORD}
+    volumes: [messenger_pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U messenger -d averato_messenger"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+  messenger:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    environment:
+      DB_HOST: messenger-db
+      DB_PORT: "5432"
+      DB_NAME: averato_messenger
+      DB_USER: messenger
+      DB_PASSWORD: ${MESSENGER_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?the platform's shared secret}
+      APM_LEDGER_URL: ${APM_LEDGER_URL:-}
+      APM_AVER_API_URL: ${APM_AVER_API_URL:-https://ledger.example.org/api/aver-citizen}
+      APM_GEOGAME_URL: ${APM_GEOGAME_URL:-https://geogame.example.org}
+      APM_PUBLIC_URL: ${APM_PUBLIC_URL:-https://messenger.example.org}
+      APM_AVER_API_KIND: ${APM_AVER_API_KIND:-portal}
+      # Shops' servers with merchant keys (P-9): off until the operator switches it on ("on").
+      APM_MERCHANT_RELAY: ${APM_MERCHANT_RELAY:-off}
+      # Account alerts: where the Ledger posts its events (this server, inside the network).
+      APM_LEDGER_EVENTS_URL: ${APM_LEDGER_EVENTS_URL:-http://messenger:8590/api/ledger-events}
+      # a meter gateway's readings: off until the operator switches it on ("on").
+      APM_METER_RELAY: ${APM_METER_RELAY:-off}
+      # Operations alerts: the monitors' token (a 600 file on the host holds the same) and who is told.
+      APM_OPS_ALERT_TOKEN: ${APM_OPS_ALERT_TOKEN:-}
+      APM_OPS_ALERT_PARTICIPANTS: ${APM_OPS_ALERT_PARTICIPANTS:-}
+      # The Averato Investment Platform: where it is (unset: no investments here) and its notices' secret.
+      APM_AIP_URL: ${APM_AIP_URL:-}
+      APM_AIP_EVENTS_SECRET: ${APM_AIP_EVENTS_SECRET:-}
+      APM_TEST_FAUCET_URL: ${APM_TEST_FAUCET_URL:-}
+      APM_STUN_URLS: ${APM_STUN_URLS:-}
+      APM_GAME_URL: ${APM_GAME_URL:-}
+      APM_PLATFORM_URL: ${APM_PLATFORM_URL:-}          # optional: a link on the first screens
+      APM_PUSH_CONTACT: ${APM_PUSH_CONTACT:-}          # optional: mailto: for the push services (default: messenger@ your host)
+      APM_EAGENT: ${APM_EAGENT:-}
+      # The marketplace, where MarketEscrow is deployed on this site's chain.
+      APM_MARKET: ${APM_MARKET:-}
+      # The Payment Rings, where this site's Ledger serves them.
+      APM_RINGS: ${APM_RINGS:-}
+      APM_AGENT_ISSUERS: ${APM_AGENT_ISSUERS:-}
+      APM_AGENT_INDEXES: ${APM_AGENT_INDEXES:-}
+      APM_NAME_KEY: "${APM_NAME_KEY:?set APM_NAME_KEY, a 32-byte key in base64url, see apm_names}"
+      # Countries, counted (docs/COUNTRY_COUNTS.md): DB-IP's country database; without it, "??".
+      APM_GEOIP_CSV: /geoip/dbip-country-lite.csv.gz
+      RELX_REPLACE_OS_VARS: "true"
+    # The platform's network, for the Averato Ledger (opening AVER accounts).
+    networks: [default, platform]
+    depends_on: { messenger-db: { condition: service_healthy } }
+    volumes: ["${APM_GEOIP_DIR:-./geoip}:/geoip:ro"]
+    restart: unless-stopped
+
+  messenger-web:
+    # APM_RELEASE: the git commit, written into release.json (scripts/release.sh)
+    build: { context: .., dockerfile: deploy/Dockerfile.frontend, args: { APM_RELEASE: "${APM_RELEASE:-dev}" } }
+    ports: ["${MESSENGER_PORT:-8103}:80"]
+    # APM_MAPS_DIR: the map data made by scripts/maps.sh (docs/MAPS.md).
+    volumes: ["${APM_MAPS_DIR:?the map data, see docs/MAPS.md}/world.pmtiles:/maps/world.pmtiles:ro",
+              "${APM_MAPS_DIR:?the map data, see docs/MAPS.md}/bulgaria.pmtiles:/maps/bulgaria.pmtiles:ro",
+              "${APM_MAPS_DIR:?the map data, see docs/MAPS.md}/varna.pmtiles:/maps/varna.pmtiles:ro"]
+    depends_on: [messenger, osrm]
+    restart: unless-stopped
+
+  # Walking routes: OSRM with the foot profile over Bulgaria (scripts/maps.sh).
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:v6.0.0
+    command: osrm-routed --algorithm mld /data/bulgaria.osrm   # nginx lets only /route through
+    volumes: ["${APM_MAPS_DIR:?the map data, see docs/MAPS.md}/osrm:/data:ro"]
+    restart: unless-stopped
+
+  # STUN only (--stun-only): a few hundred bytes per call; needs UDP 3478 open
+  # on a public address, so it runs on the public server (profile `stun'):
+  #   docker compose -f deploy/compose.yml --profile stun up -d stun
+  stun:
+    profiles: [stun]
+    image: coturn/coturn:4.6
+    network_mode: host
+    command: -n --listening-port=3478 --stun-only --no-cli --no-tls --no-dtls --fingerprint
+    restart: unless-stopped
+
+  osrm-ro:
+    image: ghcr.io/project-osrm/osrm-backend:v6.0.0
+    command: osrm-routed --algorithm mld --mmap on /data/romania.osrm   # walking routes in romania; read from disk (--mmap)
+    volumes: ["${APM_MAPS_DIR:?the map data, see docs/MAPS.md}/osrm-romania:/data:ro"]
+    restart: unless-stopped
+
+  osrm-gr:
+    image: ghcr.io/project-osrm/osrm-backend:v6.0.0
+    command: osrm-routed --algorithm mld --mmap on /data/greece.osrm   # walking routes in greece; read from disk (--mmap)
+    volumes: ["${APM_MAPS_DIR:?the map data, see docs/MAPS.md}/osrm-greece:/data:ro"]
+    restart: unless-stopped
+
+  osrm-tr:
+    image: ghcr.io/project-osrm/osrm-backend:v6.0.0
+    command: osrm-routed --algorithm mld --mmap on /data/turkey.osrm   # walking routes in turkey; read from disk (--mmap)
+    volumes: ["${APM_MAPS_DIR:?the map data, see docs/MAPS.md}/osrm-turkey:/data:ro"]
+    restart: unless-stopped
+
+  osrm-rs:
+    image: ghcr.io/project-osrm/osrm-backend:v6.0.0
+    command: osrm-routed --algorithm mld --mmap on /data/serbia.osrm   # walking routes in serbia; read from disk (--mmap)
+    volumes: ["${APM_MAPS_DIR:?the map data, see docs/MAPS.md}/osrm-serbia:/data:ro"]
+    restart: unless-stopped
+
+  osrm-mk:
+    image: ghcr.io/project-osrm/osrm-backend:v6.0.0
+    command: osrm-routed --algorithm mld --mmap on /data/macedonia.osrm   # walking routes in macedonia; read from disk (--mmap)
+    volumes: ["${APM_MAPS_DIR:?the map data, see docs/MAPS.md}/osrm-macedonia:/data:ro"]
+    restart: unless-stopped
+
+networks:
+  platform:
+    name: averato-city-platform_default
+    external: true
+
+volumes:
+  messenger_pg:

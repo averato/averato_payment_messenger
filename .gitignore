@@ -1,0 +1,15 @@
+_build/
+frontend/node_modules/
+frontend/dist/
+deploy/.env
+# Every copy of the live settings (backups before a change go to ~/averato/backups/, never here).
+deploy/.env*
+!deploy/.env.example
+deploy/*.env
+*.log
+rebar3.crashdump
+deploy/staging.env
+
+# Erlang writes a crash dump beside the app; it is a 1.3 MB snapshot of one
+# moment on one machine and belongs in nobody else's checkout.
+erl_crash.dump

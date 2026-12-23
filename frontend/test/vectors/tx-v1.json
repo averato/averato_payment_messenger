@@ -1,0 +1,24 @@
+{
+ "what": "Prepared transactions from the Averato Ledger (the test city, 12 December 2026), as the phone receives them: the transaction, the bytes a chain key signs, and the text the gateway composed. lib/txcheck.js must read each one back from the transaction alone (Payment Rings X-6; protocol 2.3 section 9.3).",
+ "network": "ae_dev",
+ "cases": [
+  {
+   "kind": "market_approve",
+   "tx": "tx_+IorAaEBw0AotHzuUaNsKhsJRE3hgsKGDCg3jIfNEEHyQ9lTMrYDoQWYt9as0YEEFyFLvLQzImlgVXzgXVDTKlkoTA2Ni7YXcgOGpkFxEKAAAACCVwGEO5rKALArEWgSZqArgWEwMjZiZjQyODliNjA0ZDRjM2FiYWQ4MmZhYTk5ODA4HXJlbGVhc2XhTkf5",
+   "sign_bytes": "61655f646576f84aadb265c722cd9a85dd419abdf00181391a634aaa06dfb770a1cc02411ebc",
+   "message": "Averato Ledger, ae_dev: approve(a026bf4289b604d4c3abad82faa99808, release) from ak_2UzR5Gce6i68fUTqxD2226BHy4bvhHBzVNWvHdPVoURW2VdzaH"
+  },
+  {
+   "kind": "market_pay",
+   "tx": "tx_+KwrAaEBw0AotHzuUaNsKhsJRE3hgsKGDCg3jIfNEEHyQ9lTMrYCoQUaARpQoe82ZPV/iEo+V7HwEpnSRZOAXRJ3Ls2dTs28hAOGpt/EOTAAAACDAU/KhDuaygC4UCsRU+KPEjufAqCYt9as0YEEFyFLvLQzImlgVXzgXVDTKlkoTA2Ni7YXcm+DPQjAgWEwMjZiZjQyODliNjA0ZDRjM2FiYWQ4MmZhYTk5ODA4z8ukEw==",
+   "sign_bytes": "61655f646576e47c648397a28ed8d386cfe73dcbe64fd8c221eaa765bb8c23bfcb56a524dce6",
+   "message": "Averato Ledger, ae_dev: transfer_call(ct_2AFyog2qfjCqLSNMzxfP8ghFpcGsqHgi3wiCDQ2Tw49bcAi83c, 4000000, a026bf4289b604d4c3abad82faa99808) from ak_2UzR5Gce6i68fUTqxD2226BHy4bvhHBzVNWvHdPVoURW2VdzaH"
+  },
+  {
+   "kind": "market_open",
+   "tx": "tx_+LgrAaEBw0AotHzuUaNsKhsJRE3hgsKGDCg3jIfNEEHyQ9lTMrYBoQWYt9as0YEEFyFLvLQzImlgVXzgXVDTKlkoTA2Ni7YXcgOGpxelVpAAAACCMGSEO5rKALhdKxGKG2pMa4FhMDI2YmY0Mjg5YjYwNGQ0YzNhYmFkODJmYWE5OTgwOJ8AoLfZ8bnvN1/E33Z8VRawvgLjb+OZjHdTy0ta5Af4u/7ur4IAAQA/b4M9CMAAb4RIGQfAtpf7OQ==",
+   "sign_bytes": "61655f646576dbadb1bb6166b668e55a764f8009608a3b9728da79dd5324fd0f5a048ebc219d",
+   "message": "Averato Ledger, ae_dev: open(a026bf4289b604d4c3abad82faa99808, ak_2PyEgPLoGkUHi12VPg6owQ5ntWnrmEq6U7cJpiXGWnQ74X6dFE, {\"None\":[]}, 4000000, 0, 1209600000) from ak_2UzR5Gce6i68fUTqxD2226BHy4bvhHBzVNWvHdPVoURW2VdzaH"
+  }
+ ]
+}

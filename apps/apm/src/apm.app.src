@@ -1,0 +1,9 @@
+{application, apm, [
+    {description, "Averato Messenger: encrypted messages and calls, AVER payments, the city map"},
+    {vsn, "0.1.0"},
+    {registered, [apm_sup]},
+    {mod, {apm_app, []}},
+    {applications, [kernel, stdlib, crypto, public_key, inets, ssl, jsx, nova, epgsql, poolboy, jose]},
+    {env, []},
+    {licenses, ["Proprietary"]}
+]}.

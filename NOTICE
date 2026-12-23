@@ -1,0 +1,15 @@
+Averato Messenger
+Copyright 2026 Averato (contact@averato.com)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Written for Averato by Anton Andonov, the owner of Averato, with AI-assisted development (Claude, by Anthropic).
+Anton Andonov has transferred all rights in this work to Averato. Contact: contact@averato.com.
+Map data © OpenStreetMap contributors, under the ODbL (the tiles a deployment serves are not part of this repository).
+
+"Averato" and the Averato logo are names and marks of Averato. The Apache License does not grant permission to use
+them (section 6): a fork must use its own name.
+
+Third-party software and data used by this product, and their licences, are listed in THIRD_PARTY_LICENSES.md.
+It includes, among others, @noble/post-quantum and @noble/curves (MIT), @aeternity/aepp-calldata (ISC), rlp (MPL-2.0,
+file-level), and the Inter and Montserrat fonts (SIL Open Font License 1.1).

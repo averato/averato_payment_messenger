@@ -1,0 +1,67 @@
+{
+  "agent": {
+    "account": "ak_6hYLazx4jyhPbAbwC64YrVzNZPLwGtNVcRHCe9fd4vypDJPfQ",
+    "public_key_hex": "0cf0b19fa419c15544dd481abb103aae27c3b5f8e90800f9c82c38defe9578b2",
+    "seed_hex": "4996e3ff4fd1fe5575a69076c19f58e72231eb7a85acd17df55cc0bd61e28e87"
+  },
+  "call": {
+    "args": [
+      "ak_6hYLazx4jyhPbAbwC64YrVzNZPLwGtNVcRHCe9fd4vypDJPfQ",
+      "250000"
+    ],
+    "assumed_signature": "bridge_out(holder: address, amount: int)",
+    "contract": "ct_2RshYvHua6kHN8yzr6uvjx5hFrRozQGA9Dmr6jNz1x4xwaw63D",
+    "function": "bridge_out",
+    "function_id": "fee61449"
+  },
+  "format": "fvllmp-bridge-out-vector/1",
+  "made_by": "eagent (eagent_aechain_ring_test)",
+  "market_sign": {
+    "purpose": "tx",
+    "ref": null,
+    "sign_bytes": "61655f6465769a401c332c5475f8469abec1ef6ce24f0789422977a8a35fe836e457cdeaae73",
+    "step": "bridge-out",
+    "tx": "tx_+IYrAaEBDPCxn6QZwVVE3UgauxA6rifDtfjpCAD5yCw43v6VeLIHoQW8LQOD5FWK9OpZ7VB/iKHVfxIFkYQdCkJadyUlzDTRhQODAYaggICCw1CEO5rKAK8rEf7mFEkrnwCgDPCxn6QZwVVE3UgauxA6rifDtfjpCAD5yCw43v6VeLJvgwPQUGT+u3g=",
+    "type": "market.sign"
+  },
+  "owner_asked": {
+    "frame": {
+      "amount": "250000",
+      "type": "market.bring-back"
+    }
+  },
+  "pins": {
+    "energy_mint": "ct_2RshYvHua6kHN8yzr6uvjx5hFrRozQGA9Dmr6jNz1x4xwaw63D",
+    "escrow": "ct_2ZnrtLL89nmhYQ21Jzij9iK2Y3iXQZ8bERkrLiYnz1Jwk4R4bw",
+    "escrow_at": "ct_2ihRWLhPaFSfVLtopwf5mJYa3PTCZzU1X8ye6SLpjjYUwXSzTk",
+    "network_id": "ae_dev",
+    "token": "ct_CTFDevqyhYLSZioxKwkxpaiJPkz5AFFsLmm1P4BEKpWHQGBLc",
+    "token_at": "ct_2gwXLD7QvLSgpBrFVAY7JGDi8BeypA6iLnjhmwWTVdiG5ESRj8"
+  },
+  "refused": [
+    {
+      "eagent_says": "not_own_holder",
+      "tx": "tx_+IYrAaEBDPCxn6QZwVVE3UgauxA6rifDtfjpCAD5yCw43v6VeLIHoQW8LQOD5FWK9OpZ7VB/iKHVfxIFkYQdCkJadyUlzDTRhQODAYaggICCw1CEO5rKAK8rEf7mFEkrnwCgjllmVUkIzASEDQl1q01YcGQ7Fkn4XnJn9rcyp6C+84NvgwPQUA6Sn7w=",
+      "why": "another holder"
+    },
+    {
+      "eagent_says": "another_amount",
+      "tx": "tx_+IYrAaEBDPCxn6QZwVVE3UgauxA6rifDtfjpCAD5yCw43v6VeLIHoQW8LQOD5FWK9OpZ7VB/iKHVfxIFkYQdCkJadyUlzDTRhQODAYaggICCw1CEO5rKAK8rEf7mFEkrnwCgDPCxn6QZwVVE3UgauxA6rifDtfjpCAD5yCw43v6VeLJvgwPQUQs3Mio=",
+      "why": "more than the owner asked"
+    },
+    {
+      "eagent_says": "not_the_pinned_contract",
+      "tx": "tx_+IYrAaEBDPCxn6QZwVVE3UgauxA6rifDtfjpCAD5yCw43v6VeLIHoQXOJsA/j49WY9fnTNfauJQtwkGfIuO8YmMOUg8qYxfcSgODAYaggICCw1CEO5rKAK8rEf7mFEkrnwCgDPCxn6QZwVVE3UgauxA6rifDtfjpCAD5yCw43v6VeLJvgwPQUFuQLss=",
+      "why": "not EnergyMint (the AVER escrow)"
+    },
+    {
+      "eagent_says": "not_own_account",
+      "tx": "tx_+IYrAaEBjllmVUkIzASEDQl1q01YcGQ7Fkn4XnJn9rcyp6C+84MHoQW8LQOD5FWK9OpZ7VB/iKHVfxIFkYQdCkJadyUlzDTRhQODAYaggICCw1CEO5rKAK8rEf7mFEkrnwCgDPCxn6QZwVVE3UgauxA6rifDtfjpCAD5yCw43v6VeLJvgwPQUB/Hw1A=",
+      "why": "from another account"
+    }
+  ],
+  "sign_bytes_hex": "61655f6465769a401c332c5475f8469abec1ef6ce24f0789422977a8a35fe836e457cdeaae73",
+  "signature_hex": "2dd02206b13c32256c1b1bccc3bd8b8c0251b5dc32545796ec4dc8b99d5ea2dc96fe69999912aba44806a469d7bfd0c32bcf827c9f887717443cc9ee7e063c08",
+  "tx": "tx_+IYrAaEBDPCxn6QZwVVE3UgauxA6rifDtfjpCAD5yCw43v6VeLIHoQW8LQOD5FWK9OpZ7VB/iKHVfxIFkYQdCkJadyUlzDTRhQODAYaggICCw1CEO5rKAK8rEf7mFEkrnwCgDPCxn6QZwVVE3UgauxA6rifDtfjpCAD5yCw43v6VeLJvgwPQUGT+u3g=",
+  "warning": "TEST-ONLY key. Never use it."
+}

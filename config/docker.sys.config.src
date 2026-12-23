@@ -1,0 +1,45 @@
+[
+    {apm, [
+        {jwt_secret, <<"${JWT_SECRET}">>},
+        {db, [{host, "${DB_HOST}"}, {port, ${DB_PORT}}, {database, "${DB_NAME}"},
+              {username, "${DB_USER}"}, {password, "${DB_PASSWORD}"}, {schema, "public"}, {pool_size, 10}]},
+        %% The Averato Ledger (opening AVER accounts; empty = off), the citizen API, GeoGame.
+        {ledger_url, "${APM_LEDGER_URL}"},
+        {aver_api_url, "${APM_AVER_API_URL}"},
+        {geogame_url, "${APM_GEOGAME_URL}"},
+        {public_url, "${APM_PUBLIC_URL}"},
+        %% portal (live) or ledger (the test city talks to its Ledger directly).
+        {aver_api_kind, "${APM_AVER_API_KIND}"},
+        {merchant_relay, "${APM_MERCHANT_RELAY}"},
+        {ledger_events_url, "${APM_LEDGER_EVENTS_URL}"},
+        {meter_relay, "${APM_METER_RELAY}"},
+        {ops_alert_token, "${APM_OPS_ALERT_TOKEN}"},
+        {ops_alert_participants, "${APM_OPS_ALERT_PARTICIPANTS}"},
+        {aip_url, "${APM_AIP_URL}"},
+        {aip_events_secret, "${APM_AIP_EVENTS_SECRET}"},
+        %% The test city only: its faucet of test AVER (empty = the real city).
+        {test_faucet_url, "${APM_TEST_FAUCET_URL}"},
+        %% Our STUN server(s), comma-separated; calls are direct, never relayed.
+        {stun_urls, "${APM_STUN_URLS}"},
+        {game_url, "${APM_GAME_URL}"},
+        {platform_url, "${APM_PLATFORM_URL}"},
+        {push_contact, "${APM_PUSH_CONTACT}"},
+        {name_key, "${APM_NAME_KEY}"},
+        {mode, "${APM_MODE}"},
+        %% The marketplace: "true" opens it here (a test city has it anyway).
+        %% It needs MarketEscrow deployed on this site's chain.
+        {market, "${APM_MARKET}"},
+        %% The Payment Rings on this site's Ledger (electricity bills, the
+        %% essential credit line, settling): "true" when the Ledger serves them.
+        {rings, "${APM_RINGS}"},
+        {agent_issuers, "${APM_AGENT_ISSUERS}"},
+        {agent_indexes, "${APM_AGENT_INDEXES}"},
+        {eagent, "${APM_EAGENT}"}
+    ]},
+    {nova, [
+        {environment, prod},
+        {cowboy_configuration, #{port => 8590}},
+        {bootstrap_application, apm}
+    ]},
+    {kernel, [{logger_level, info}]}
+].

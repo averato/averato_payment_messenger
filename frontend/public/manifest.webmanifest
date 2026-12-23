@@ -1,0 +1,12 @@
+{
+  "name": "Averato Messenger",
+  "short_name": "Averato",
+  "description": "P2P messenger with post-quantum encryption: messages, direct calls, AVER payments and the map of Averato City.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c1529",
+  "theme_color": "#1b2a4c",
+  "icons": [{ "src": "/brand/mark-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+            { "src": "/brand/favicon-64.png", "sizes": "64x64", "type": "image/png" }]
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install eagent on your computer · Averato</title>
+<meta name="description" content="Your own AI agent on your Linux computer, chatting with you in the Averato Messenger: one command installs eagent and pairs it with your phone.">
+<link rel="icon" href="/brand/favicon-64.png">
+<link rel="stylesheet" href="page.css">
+<!-- The eagent team's install page (FVLLMP, Quanterall), hosted on averato.com
+     in the messenger's look. The pairing code comes after # in the link
+     (#pair=AV2-...&city=test) and never leaves the browser. Script and styles
+     are files here: the site allows no inline code. -->
+</head>
+<body>
+<header class="top">
+  <a href="/"><img src="/brand/logo-horizontal-white.png" alt="Averato" class="logo"></a>
+  <a href="/" class="back">← Back to the messenger</a>
+</header>
+<main id="main">
+<section class="hero">
+  <p class="kicker">AI agent · on your own computer · eagent</p>
+  <h1>Your own AI agent, on your computer, in your phone's chat</h1>
+  <p class="lead">eagent runs an AI assistant on your own Linux computer, with a model on that computer. The Averato
+    Messenger connects your phone to it directly: no account anywhere, no open port, nothing in a cloud.</p>
+  <p class="note" id="paired-note" hidden><span class="have">Your pairing code is in the command below.</span> Run it on
+    the computer, and your assistant shows as online in your chat when it is ready.</p>
+  <p class="note" id="unpaired-note">To pair it with your phone, open this page from the Averato Messenger:
+    Chats → 🤖 AI agent → On my computer. The command then carries your pairing code.</p>
+</section>
+
+<section id="command">
+  <h2>On your computer, in a terminal</h2>
+  <ol class="steps">
+    <li>Use a <strong>Linux</strong> laptop or computer with <strong>Docker</strong>
+      (<a href="https://docs.docker.com/engine/install/" rel="noopener">how to install it</a>) and about 6 GB free.</li>
+    <li>Open a terminal and run:</li>
+  </ol>
+  <div class="cmd" id="cmd" aria-live="polite"></div>
+  <div class="actions">
+    <button class="button" type="button" id="copy">Copy</button>
+    <button class="button ghost" type="button" id="share" hidden>Send to my computer</button>
+  </div>
+  <p id="status" role="status"></p>
+  <p class="small" id="share-note" hidden>Sending puts your pairing code in that app (an email, a chat). Delete the
+    message once it is used. If the code ever leaks, remove the agent in the messenger and add it again.</p>
+  <ol class="steps" start="3">
+    <li>The first time takes 10 to 20 minutes: it builds eagent and downloads a small model (about 2 GB).</li>
+    <li>When it says <em>Done</em>, write to your assistant in the messenger.</li>
+  </ol>
+</section>
+
+<section id="what">
+  <h2>What it does</h2>
+  <ul>
+    <li>Downloads eAgent 0.8.0's source from <a href="https://github.com/quanterall/eagent" rel="noopener">github.com/quanterall/eagent</a>
+      and builds it in Docker. The command first checks that the installer is exactly the released one (its SHA-256)
+      and builds that same version. Nothing is installed outside <code>~/eagent</code> and Docker.</li>
+    <li>Starts eagent with a small model on your computer's processor: fine to try, slow and simple. For better
+      answers, run it again with <code>--model-url</code>, any OpenAI-compatible model server.</li>
+    <li>Creates a first assistant and pairs it with your phone, using the code in the command.</li>
+    <li>Starts a small companion that connects your phone to eagent over a direct, encrypted connection.</li>
+  </ul>
+  <p>Run the command again to reinstall: your settings and conversations stay. A newer eagent comes with a newer
+    command on this page. It prints how to stop, start and
+    remove everything.</p>
+</section>
+
+<section id="privacy">
+  <h2>Privacy</h2>
+  <ul>
+    <li>Your pairing code is in this page's address after the <code>#</code>, which your browser never sends to any
+      server. It goes only to your computer, in the command.</li>
+    <li>Your phone and your computer find each other through the messenger's meeting point, which sees neither who
+      you are nor what you write, and keeps nothing. The chat itself goes directly between them, encrypted.</li>
+    <li>eagent listens only on your computer, and your conversations stay on it.</li>
+    <li>When neither your phone's network nor your computer's router allows a direct connection (some mobile
+      networks), they can't connect.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>eagent is open source (Apache 2.0), made by <a href="https://quanterall.com/" rel="noopener">Quanterall</a> as part of
+    <a href="https://fvllmp.quanterall.com/" rel="noopener">FVLLMP</a>. It runs on your computer, not at Averato.</p>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>
