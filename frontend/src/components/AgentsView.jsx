@@ -121,6 +121,9 @@ function Ceiling({ ring, run, signing }) {
     essential_first: t('Your electricity bill comes first, so that is what may move now.'),
     ceiling: t('Your ceiling for all your agents together is what limits this.'),
     balance: t('That is all the AVER you have.'),
+    // The Ledger's "restricted": an electricity bill from an earlier cycle is unpaid, and the chain refuses every
+    // move into the Agent Ring until it is settled (EnergyMint.restricted).
+    restricted: t('Settle your electricity bill first: until then no AVER moves to your agents.'),
   }[ring.reason]
   return (
     <div className="card">

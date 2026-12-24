@@ -19,6 +19,7 @@ init([]) ->
     %% Account alerts: Ledger events already handled (their retries wake once).
     _ = ets:new(apm_alert_seen, [named_table, public, set]),
     _ = ets:new(apm_status_cache, [named_table, public, set]),   % the status page's last good files (apm_relay)
+    _ = ets:new(apm_radmon_cache, [named_table, public, set]),   % the radiation monitor's readings, a minute (apm_relay)
     %% Operations alerts (apm_ops): the last day's, in memory only.
     _ = ets:new(apm_ops_alerts, [named_table, public, ordered_set]),
     Pg = #{id => apm_pg, start => {pg, start_link, [apm]}},

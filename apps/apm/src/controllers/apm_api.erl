@@ -6,7 +6,7 @@
 %%%-------------------------------------------------------------------
 -module(apm_api).
 
--export([invest/1, aip_event/1, ops_alert/1, ops_alerts/1, meter_readings/1, alerts/1, recovery_status/1, status_page/1, merchant/1, checkout/1, health/1, info/1, test_aver/1, push_key/1, challenge/1, register/1, recover/1, me/1, set_own/1, unlock/1, devices/1, remove_device/1, set_kem/1, user/1, account/1,
+-export([radmon/1, invest/1, aip_event/1, ops_alert/1, ops_alerts/1, meter_readings/1, alerts/1, recovery_status/1, status_page/1, merchant/1, checkout/1, health/1, info/1, test_aver/1, push_key/1, challenge/1, register/1, recover/1, me/1, set_own/1, unlock/1, devices/1, remove_device/1, set_kem/1, user/1, account/1,
          ice/1,
          aver_link_challenge/1, aver_link/1, aver/1, map/1]).
 
@@ -146,6 +146,9 @@ aver(Req) ->
         <<"/api/aver/citizen", Rest/binary>> = cowboy_req:path(Req),
         apm_relay:aver(Req, Rest)
     end).
+
+%% The radiation monitor's public readings for the map (no sign-in: they are public data).
+radmon(#{bindings := #{<<"what">> := W}}) -> apm_relay:radmon(W).
 
 %% The Averato Investment Platform: the person's own calls, and its signed notices.
 invest(Req) -> signed_in(Req, fun(_) -> <<"/api/invest", Rest/binary>> = cowboy_req:path(Req), apm_relay:invest(Req, Rest) end).

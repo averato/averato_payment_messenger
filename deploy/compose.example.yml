@@ -46,6 +46,8 @@ services:
       APM_OPS_ALERT_PARTICIPANTS: ${APM_OPS_ALERT_PARTICIPANTS:-}
       # The Averato Investment Platform: where it is (unset: no investments here) and its notices' secret.
       APM_AIP_URL: ${APM_AIP_URL:-}
+      # The radiation monitor (github.com/quanterall/radiation_monitor) for the map's radiation layer; unset: no layer.
+      APM_RADMON_URL: ${APM_RADMON_URL:-}
       APM_AIP_EVENTS_SECRET: ${APM_AIP_EVENTS_SECRET:-}
       APM_TEST_FAUCET_URL: ${APM_TEST_FAUCET_URL:-}
       APM_STUN_URLS: ${APM_STUN_URLS:-}

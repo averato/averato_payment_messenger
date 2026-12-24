@@ -17,7 +17,8 @@ export const CSP = [
   "worker-src 'self'",
   "media-src 'self' blob: mediastream:",
   "manifest-src 'self'",
-  "frame-src https://geogame.averato.com",
+  // 'self': the radiation monitor's map, served under /radmon/ and framed in a sandbox (MapView).
+  "frame-src 'self' https://geogame.averato.com",
   "frame-ancestors 'none'",
   "base-uri 'none'",
   "form-action 'self'",

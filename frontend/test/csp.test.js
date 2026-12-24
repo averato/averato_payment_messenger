@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { CSP } from '../csp.js'
 
-const same = (policy) => policy.replace(/frame-src https:\/\/[a-z0-9.-]+/, 'frame-src <game>')
+const same = (policy) => policy.replace(/frame-src ('self' )?https:\/\/[a-z0-9.-]+/, 'frame-src $1<game>')
 const confs = ['nginx.conf', 'nginx.example.conf', 'nginx.install.conf']
   .map((f) => [f, new URL(`../../deploy/${f}`, import.meta.url)]).filter(([, u]) => fs.existsSync(u))
 

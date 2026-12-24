@@ -20,7 +20,7 @@
 %%%-------------------------------------------------------------------
 -module(apm_relay).
 
--export([invest/2, invest_allowed/2, meter_readings/1, ledger/3, recovery_status/1, status_page/1, merchant/2, checkout/2, merchant_allowed/2, aver/2, link_challenge/2, link/3, map/2, allowed/2, test_city/0, test_aver/2]).
+-export([radmon/1, invest/2, invest_allowed/2, meter_readings/1, ledger/3, recovery_status/1, status_page/1, merchant/2, checkout/2, merchant_allowed/2, aver/2, link_challenge/2, link/3, map/2, allowed/2, test_city/0, test_aver/2]).
 
 -define(TIMEOUT_MS, 20000).
 
@@ -99,6 +99,31 @@ merchant_relay_on() ->
     case application:get_env(apm, merchant_relay, "") of
         V when V =:= "on"; V =:= <<"on">>; V =:= true -> true;
         _ -> false
+    end.
+
+%% The radiation monitor on the map (owner, 24 Dec; github.com/quanterall/radiation_monitor): its public readings and
+%% forecasts, read here and kept for a minute, so phones never call it and our CSP stays as it is. Only these
+%% reads; off where APM_RADMON_URL is not set.
+radmon(What) ->
+    Paths = #{<<"stations">> => "/api/stations", <<"forecasts">> => "/api/forecasts", <<"alerts">> => "/api/alerts",
+              <<"sources">> => "/api/sources", <<"health">> => "/api/health"},
+    case {url(radmon_url, ""), maps:find(What, Paths)} of
+        {"", _} -> {json, 404, #{}, #{error => not_relayed}};
+        {_, error} -> {json, 404, #{}, #{error => not_relayed}};
+        {Base, {ok, P}} ->
+            Now = erlang:system_time(second),
+            H = #{<<"content-type">> => <<"application/json">>, <<"cache-control">> => <<"public, max-age=60">>},
+            case ets:lookup(apm_radmon_cache, What) of
+                [{_, At, Body}] when Now - At < 60 -> {status, 200, H, Body};
+                Cached ->
+                    case request(get, {Base ++ P, []}) of
+                        {ok, 200, B} -> ets:insert(apm_radmon_cache, {What, Now, B}), {status, 200, H, B};
+                        _ -> case Cached of                  % the monitor is away: the last reading, said to be old
+                                 [{_, _, Old}] -> {status, 200, H#{<<"x-radmon-stale">> => <<"1">>}, Old};
+                                 [] -> {json, 502, #{}, #{error => radmon_unavailable}}
+                             end
+                    end
+            end
     end.
 
 %% The Averato Investment Platform from the Messenger (owner, 23 Dec): the

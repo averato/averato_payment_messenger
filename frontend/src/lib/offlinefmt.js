@@ -173,3 +173,23 @@ export const NOTE_REFUSALS = {
   bad_note: 'This note is not made properly, so it cannot be paid. Asking for the same one again will not help: the person paying has to make a new one.',
 }
 export const noteRefusal = (code) => NOTE_REFUSALS[code] ?? null
+
+// How much to keep in the purse (F-30, docs/OFFLINE_PAYMENTS.md §1): about 14 days of the person's own spending,
+// from their last 30 days, proposed by the phone and decided by the owner. Spending is what the purse could pay
+// instead: payments to people and shops, marketplace payments. Not the electricity bill (a purse never pays it),
+// not money moved into the purse itself or to one's agents. items: the history (kind, amount in µAVER, signed, at ISO).
+const SPENDING = new Set(['transfer', 'market_pay'])
+export function suggestedPurse(items, { now = Date.now(), days = 30, cover = 14 } = {}) {
+  const since = now - days * 86400000
+  let spent = 0n
+  for (const i of items ?? []) {
+    if (!SPENDING.has(i.kind) || i.state !== 'final' || !(Date.parse(i.at) >= since)) continue
+    // The history's amounts are µAVER, signed ("-500000" is 0.5 AVER going out).
+    const m = /^-(\d+)$/.exec(String(i.amount ?? ''))
+    if (!m) continue                                     // only money that went out
+    spent += BigInt(m[1])
+  }
+  if (spent === 0n) return null
+  const perDay = spent / BigInt(days)
+  return { perDay, total: perDay * BigInt(cover), cover, days }
+}

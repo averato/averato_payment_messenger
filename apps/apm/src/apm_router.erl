@@ -95,6 +95,8 @@ routes() ->
         {"/api/me/alerts", ?A(alerts), #{methods => [post]}},
         {"/api/me/ops-alerts", ?A(ops_alerts), #{methods => [get]}},
         {"/api/ops-alert", ?A(ops_alert), #{methods => [post]}},
+        %% The radiation monitor on the map (public readings, relayed).
+        {"/api/radmon/:what", ?A(radmon), #{methods => [get]}},
         %% The Averato Investment Platform (the person's own calls).
         {"/api/invest/me", ?A(invest), #{methods => [get]}},
         {"/api/invest/me/:what", ?A(invest), #{methods => [get, post]}},

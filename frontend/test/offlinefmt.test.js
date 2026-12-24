@@ -186,3 +186,23 @@ test('the purse says which wallet signs its notes', async () => {
   assert.equal(readPurse({ balance: '1', eth: '0xABCdef0000000000000000000000000000000001' }).eth, '0xabcdef0000000000000000000000000000000001')
   assert.equal(readPurse({ balance: '1' }).eth, null)        // an older Ledger: no claim, nothing refused
 })
+
+test('the purse size the phone proposes: 14 days of the last 30 days of spending (F-30)', async () => {
+  const { suggestedPurse } = await import('../src/lib/offlinefmt.js')
+  const now = Date.parse('2026-12-24T12:00:00Z')
+  const at = (d) => new Date(now - d * 86400000).toISOString()
+  // Amounts as the Ledger's history gives them: µAVER, signed.
+  const items = [
+    { kind: 'transfer', amount: '-15000000', state: 'final', at: at(2) },
+    { kind: 'market_pay', amount: '-15000000', state: 'final', at: at(10) },
+    { kind: 'transfer', amount: '50000000', state: 'final', at: at(3) },           // money in: not spending
+    { kind: 'autosettle', amount: '-40000000', state: 'final', at: at(4) },         // the bill: a purse never pays it
+    { kind: 'purse_fund', amount: '-20000000', state: 'final', at: at(5) },         // into the purse itself
+    { kind: 'transfer', amount: '-99000000', state: 'expired', at: at(1) },         // never happened
+    { kind: 'transfer', amount: '-30000000', state: 'final', at: at(45) },          // older than 30 days
+  ]
+  const s = suggestedPurse(items, { now })
+  assert.equal(s.perDay, 1000000n)            // 30 AVER in 30 days = 1 AVER a day
+  assert.equal(s.total, 14000000n)            // 14 days
+  assert.equal(suggestedPurse([], { now }), null)
+})

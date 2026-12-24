@@ -1,6 +1,7 @@
 // The agents screen's texts (components/AgentsView.jsx), merged into each language in i18n.js.
 
 export const BG = {
+  "Settle your electricity bill first: until then no AVER moves to your agents.": "Първо платете сметката си за ток: дотогава към агентите ви не се прехвърлят AVER.",
   "This agent opens and closes its own sessions: its key is its own, and only it can commit its AVERa. You see them here.": "Този агент сам отваря и затваря сесиите си: ключът е негов и само той може да ангажира своите AVERa. Тук просто ги виждате.",
   "The money is held until the session closes. The provider is paid only what your agent signed for, and the rest comes back at once. There is no fee.": "Парите се задържат, докато сесията се затвори. Доставчикът получава само това, за което вашият агент се е подписал, а останалото се връща веднага. Няма такса.",
   "Open the session": "Отвори сесията",
@@ -81,6 +82,7 @@ export const BG = {
 }
 
 export const RU = {
+  "Settle your electricity bill first: until then no AVER moves to your agents.": "Сначала оплатите счёт за электричество: до тех пор AVER вашим агентам не переводятся.",
   "This agent opens and closes its own sessions: its key is its own, and only it can commit its AVERa. You see them here.": "Этот агент сам открывает и закрывает свои сессии: ключ принадлежит ему, и только он может распоряжаться своими AVERa. Здесь вы их просто видите.",
   "The money is held until the session closes. The provider is paid only what your agent signed for, and the rest comes back at once. There is no fee.": "Деньги удерживаются до закрытия сессии. Поставщик получает только то, что подписал ваш агент, остальное возвращается сразу. Комиссии нет.",
   "Open the session": "Открыть сессию",
@@ -161,6 +163,7 @@ export const RU = {
 }
 
 export const DE = {
+  "Settle your electricity bill first: until then no AVER moves to your agents.": "Begleichen Sie zuerst Ihre Stromrechnung: bis dahin gehen keine AVER an Ihre Agenten.",
   "This agent opens and closes its own sessions: its key is its own, and only it can commit its AVERa. You see them here.": "Dieser Agent eröffnet und schließt seine Sitzungen selbst: Der Schlüssel gehört ihm, und nur er kann über seine AVERa verfügen. Hier sehen Sie sie nur.",
   "The money is held until the session closes. The provider is paid only what your agent signed for, and the rest comes back at once. There is no fee.": "Das Geld wird bis zum Ende der Sitzung gehalten. Der Anbieter erhält nur, wofür Ihr Agent unterschrieben hat, der Rest kommt sofort zurück. Es fällt keine Gebühr an.",
   "Open the session": "Sitzung eröffnen",
@@ -241,6 +244,7 @@ export const DE = {
 }
 
 export const RO = {
+  "Settle your electricity bill first: until then no AVER moves to your agents.": "Achitați mai întâi factura de curent: până atunci nu se mută AVER către agenții dvs.",
   "This agent opens and closes its own sessions: its key is its own, and only it can commit its AVERa. You see them here.": "Acest agent își deschide și închide singur sesiunile: cheia este a lui și doar el poate angaja AVERa sa. Aici doar le vedeți.",
   "The money is held until the session closes. The provider is paid only what your agent signed for, and the rest comes back at once. There is no fee.": "Banii sunt reținuți până la închiderea sesiunii. Furnizorul primește doar ce a semnat agentul dvs., iar restul revine imediat. Nu există comision.",
   "Open the session": "Deschide sesiunea",

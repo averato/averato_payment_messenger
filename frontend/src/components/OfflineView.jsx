@@ -24,6 +24,8 @@ import Scanner from './Scanner.jsx'
 // an INSUFFICIENT_BALANCE every time. There is one scale in this app, and it is
 // not defined here.
 const fmt = (micro) => `${aver.fmt(micro)} AVER`
+// µAVER as a plain decimal for the amount field (no thousands separators, which the field would misread).
+const plainAver = (micro) => { const m = BigInt(micro); return `${m / 1000000n}.${String(m % 1000000n).padStart(6, '0')}`.replace(/\.?0+$/, '') }
 const toMicro = (text) => {
   const n = aver.toMicro(text)
   return n === null ? null : BigInt(n)
@@ -55,6 +57,9 @@ function Purse() {
   const [p, setP] = useState(undefined)
   const [out, setOut] = useState(0n)
   const [amount, setAmount] = useState('')
+  // The size the phone proposes (F-30): about 14 days of this person's own spending; they decide.
+  const [suggest, setSuggest] = useState(null)
+  useEffect(() => { aver.activity().then((r) => setSuggest(offline.suggestedPurse(r.items ?? []))).catch(() => {}) }, [])
   const [text, setText] = useState(null)
   const [answer, setAnswer] = useState(null)
   const [chk, setChk] = useState(null)
@@ -122,6 +127,10 @@ function Purse() {
             carried debt should know that before they set money aside, because
             the bill is what keeps their credit and their issuance open. */}
         {owed > 0n && <p className="faint small">{t('You still owe {amount} for electricity. A purse does not pay that, and the bill comes first for your credit.', { amount: fmt(owed) })}</p>}
+        {suggest && (p.balance >= suggest.total
+          ? <p className="faint small">{t('Your purse already covers about {days} days of your own spending.', { days: suggest.cover })}</p>
+          : <p className="small">{t('Suggested: about {total} in all, {days} days of your own spending (about {perDay} a day over the last {last} days). You decide.', { total: fmt(suggest.total), days: suggest.cover, perDay: fmt(suggest.perDay), last: suggest.days })}{' '}
+              <button className="btn small ghost" onClick={() => setAmount(plainAver(suggest.total - p.balance))}>{t('Use it')}</button></p>)}
         <input className="field" inputMode="decimal" placeholder={t('How much, in AVER')} value={amount} onChange={(e) => setAmount(e.target.value)} />
         <div className="row">
           <button className="btn small primary" disabled={busy || !toMicro(amount)}

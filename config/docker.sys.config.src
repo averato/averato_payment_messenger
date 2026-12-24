@@ -16,6 +16,7 @@
         {ops_alert_token, "${APM_OPS_ALERT_TOKEN}"},
         {ops_alert_participants, "${APM_OPS_ALERT_PARTICIPANTS}"},
         {aip_url, "${APM_AIP_URL}"},
+        {radmon_url, "${APM_RADMON_URL}"},
         {aip_events_secret, "${APM_AIP_EVENTS_SECRET}"},
         %% The test city only: its faucet of test AVER (empty = the real city).
         {test_faucet_url, "${APM_TEST_FAUCET_URL}"},

@@ -7,6 +7,7 @@ import { api } from '../lib/api.js'
 import { t, language } from '../lib/i18n.js'
 import * as session from '../lib/session.js'
 import GameView from './GameView.jsx'
+import RadiationView from './RadiationView.jsx'
 
 // The map: where I am (this phone's GPS, sent nowhere); the contacts who
 // share their position with me, by their choice, until it runs out; sharing
@@ -132,6 +133,9 @@ export default function MapView({ s, focus }) {
   const [target, setTarget] = useState(null)
   const [error, setError] = useState(null)
   const [game, setGame] = useState(pref('map-geogame') === 'on')
+  // The radiation monitor's own map (github.com/quanterall/radiation_monitor, under /radmon/), opened over ours.
+  const [radAvail, setRadAvail] = useState(false)
+  const [radOpen, setRadOpen] = useState(false)
   const [sharePanel, setSharePanel] = useState(false)
   const [playing, setPlaying] = useState(null)          // null | { machine } (GeoGame in the app)
   const [meet, setMeet] = useState(false)               // choosing who to meet at the chosen machine
@@ -161,6 +165,9 @@ export default function MapView({ s, focus }) {
     layer.current = L.layerGroup().addTo(m)
     return () => { gone = true; m.remove() }
   }, [])
+
+  // Offered only where this site serves the monitor (/radmon/).
+  useEffect(() => { fetch('/radmon/api/health').then((r) => r.ok && r.json()).then((h) => setRadAvail(!!h?.ok)).catch(() => setRadAvail(false)) }, [])
 
   // GeoGame's machines, when the person wants to play.
   useEffect(() => {
@@ -251,9 +258,11 @@ export default function MapView({ s, focus }) {
   return (
     <div className="screen map">
       {playing && <GameView s={s} machine={playing.machine} onClose={() => setPlaying(null)} />}
+      {radOpen && <RadiationView at={map.current ? { ...map.current.getCenter(), zoom: map.current.getZoom() } : null} onClose={() => setRadOpen(false)} />}
       <div ref={box} className="map__box" />
       <div className="map__top">
         <button className={`chip ${game ? 'on' : ''}`} onClick={() => setGame(!game)}>◆ {t('GeoGame machines')}</button>
+        {radAvail && <button className="chip" onClick={() => setRadOpen(true)}>☢ {t('Radiation')}</button>}
         {game && <button className="chip" onClick={() => setPlaying({ machine: null })}>{t('Play GeoGame')}</button>}
         <button className={`chip ${sharing ? 'on' : ''}`} onClick={() => setSharePanel(!sharePanel)}>📍 {sharing ? t('Sharing') : t('Share my location')}</button>
         {typeof caches !== 'undefined' && navigator.serviceWorker?.controller && (area?.mb != null
@@ -263,33 +272,6 @@ export default function MapView({ s, focus }) {
               setArea({ done: 0, total: 1 })
               saveArea({ lat: at.lat, lng: at.lng }, 8, (done, total) => setArea({ done, total })).then((mb) => setArea({ mb })).catch((x) => { setArea(null); setError(x.message) })
             }}>⬇ {area ? t('Saving… {p} %', { p: Math.round((100 * area.done) / Math.max(1, area.total)) }) : t('Save the map around me (offline)')}</button>)}
-      </div>
-      {sharing && (
-        <div className="map__banner">
-          <span className="grow">{t('Sharing your location with {names} until {time}', { names: sharing.to.map((id) => s.profiles[id]?.display_name ?? '?').join(', '), time: hhmm(sharing.until) })}</span>
-          <button className="btn small danger" onClick={() => session.stopSharing(true)}>{t('Stop')}</button>
-        </div>
-      )}
-      {sharePanel && <SharePanel s={s} onDone={() => setSharePanel(false)} />}
-      {meet && target?.machine && <MeetPanel s={s} place={target} onDone={() => setMeet(false)} />}
-      <div className="map__panel">
-        {error && <p className="error">{error}</p>}
-        {way ? (
-          <div className="row way" onClick={askCompass}>
-            <div className="arrow" style={{ transform: `rotate(${way.b - (heading ?? 0)}deg)` }}>➤</div>
-            <div className="grow"><b>{t('{d} to {name}', { d: fmtDist(way.d), name: target.name })}</b>
-              {route && <div>🚶 {t('{t} on foot, {d}', { t: fmtMin(route.s), d: fmtDist(route.m) })}</div>}
-              {heading == null && <div className="faint">N ↑ · {Math.round(way.b)}°</div>}</div>
-            {target.machine && <button className="btn small primary" onClick={(e) => { e.stopPropagation(); setPlaying({ machine: target.machine }) }}>{t('Play here')}</button>}
-            {target.machine && <button className="btn small" onClick={(e) => { e.stopPropagation(); setMeet(!meet) }}>📍 {t('Meet here')}</button>}
-            <button className="btn small ghost" onClick={(e) => { e.stopPropagation(); setTarget(null) }}>✕</button>
-          </div>
-        ) : (
-          <div className="row">
-            <span className="grow faint">{target ? '…' : t('Choose a machine on the map for the way there.')}</span>
-            <button className="btn small" onClick={() => me && map.current.setView([me.lat, me.lng], 16)}>{t('Where am I?')}</button>
-          </div>
-        )}
       </div>
     </div>
   )
