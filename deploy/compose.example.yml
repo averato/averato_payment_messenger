@@ -71,7 +71,7 @@ services:
 
   messenger-web:
     # APM_RELEASE: the git commit, written into release.json (scripts/release.sh)
-    build: { context: .., dockerfile: deploy/Dockerfile.frontend, args: { APM_RELEASE: "${APM_RELEASE:-dev}" } }
+    build: { context: .., dockerfile: deploy/Dockerfile.frontend, args: { APM_RELEASE: "${APM_RELEASE:-dev}", NGINX_CONF: deploy/nginx.example.conf } }
     ports: ["${MESSENGER_PORT:-8103}:80"]
     # APM_MAPS_DIR: the map data made by scripts/maps.sh (docs/MAPS.md).
     volumes: ["${APM_MAPS_DIR:?the map data, see docs/MAPS.md}/world.pmtiles:/maps/world.pmtiles:ro",

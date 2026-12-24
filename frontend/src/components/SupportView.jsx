@@ -2,6 +2,7 @@
 // payment of theirs, from the history, if it is), read support's replies,
 // write again, close it. Every case shows that support never asks for
 // recovery words or keys and cannot move or reverse a payment.
+import { refusal } from '../lib/refusals.js'
 import { useEffect, useState } from 'react'
 
 // An open case follows the conversation by itself (found in testing: the answers
@@ -26,7 +27,7 @@ const TOPICS = () => ({
 })
 const STATES = () => ({ open: t('open'), waiting_for_you: t('waiting for you'), resolved: t('resolved'), escalated: t('A person from Averato will answer') })
 const NOTICE = 'Averato support never asks for your recovery words or keys, and cannot move or reverse a payment.'
-const why = (e) => String(e.code ?? e.message).replace(/_/g, ' ')
+const why = (e) => refusal(e)   // a known refusal in words (lib/refusals.js), otherwise its code
 
 // `about`: a history item to ask about (its operation), from "Get help with this payment".
 export default function SupportView({ onBack, about }) {

@@ -2,6 +2,7 @@
 // a mistake, a fraud or not received; the receiver sees it and either returns
 // it (a transfer back of the same amount, which they sign) or declines it with
 // a word. Nothing is taken from anyone without their own signature.
+import { refusal } from '../lib/refusals.js'
 import { useEffect, useState } from 'react'
 import * as aver from '../lib/aver.js'
 import { t, fmtWhen } from '../lib/i18n.js'
@@ -18,7 +19,7 @@ const STATES = () => ({
   declined: t('declined by the receiver'),
   closed: t('closed'),
 })
-const why = (e) => String(e.code ?? e.message).replace(/_/g, ' ')
+const why = (e) => refusal(e)   // a known refusal in words (lib/refusals.js), otherwise its code
 
 // On a payment in the history: report it (the payer only, a final transfer, once).
 export function ReportButton({ item, onDone }) {

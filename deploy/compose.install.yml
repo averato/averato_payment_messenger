@@ -1,0 +1,60 @@
+# The Averato Messenger in a local installation (averato_install --with messenger), beside the installer's
+# Ledger on the same Docker network. See docs/INSTALL.md. No map files, routing or GeoIP are needed.
+#
+# From the installer (state/secrets.env, 0600):
+#   JWT_SECRET             the installation's own token secret (the same as the Ledger's)
+#   APM_NAME_KEY           32 random bytes, base64url without padding:
+#                          openssl rand 32 | basenc --base64url | tr -d '=\n'
+#   MESSENGER_DB_PASSWORD  any long random string
+# Optional: MESSENGER_PORT (default 8103), AVERATO_NETWORK (the installer's network, default "averato"),
+#           APM_TEST_FAUCET_URL (a faucet for test AVER: the app then says "TEST CITY" and offers test AVER).
+services:
+  messenger-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: averato_messenger
+      POSTGRES_USER: messenger
+      POSTGRES_PASSWORD: ${MESSENGER_DB_PASSWORD:?set MESSENGER_DB_PASSWORD}
+    volumes: [messenger_pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U messenger -d averato_messenger"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+  messenger:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    environment:
+      DB_HOST: messenger-db
+      DB_PORT: "5432"
+      DB_NAME: averato_messenger
+      DB_USER: messenger
+      DB_PASSWORD: ${MESSENGER_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?the installation's token secret, the same as the Ledger's}
+      APM_NAME_KEY: "${APM_NAME_KEY:?set APM_NAME_KEY: openssl rand 32 | basenc --base64url | tr -d '=\\n'}"
+      # A direct Ledger (not the portal): both URLs are the Ledger's own.
+      APM_LEDGER_URL: http://ledger:8783
+      APM_AVER_API_URL: http://ledger:8783
+      APM_AVER_API_KIND: ledger
+      APM_LEDGER_EVENTS_URL: http://messenger:8590/api/ledger-events
+      APM_PUBLIC_URL: http://127.0.0.1:${MESSENGER_PORT:-8103}
+      APM_TEST_FAUCET_URL: ${APM_TEST_FAUCET_URL:-}
+      APM_STUN_URLS: ${APM_STUN_URLS:-}
+      RELX_REPLACE_OS_VARS: "true"
+    depends_on:
+      messenger-db: { condition: service_healthy }
+    restart: unless-stopped
+
+  messenger-web:
+    build: { context: .., dockerfile: deploy/Dockerfile.frontend, args: { NGINX_CONF: deploy/nginx.install.conf } }
+    ports: ["127.0.0.1:${MESSENGER_PORT:-8103}:80"]
+    depends_on: [messenger]
+    restart: unless-stopped
+
+volumes:
+  messenger_pg:
+
+networks:
+  default:
+    name: ${AVERATO_NETWORK:-averato}
+    external: true

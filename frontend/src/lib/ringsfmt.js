@@ -45,7 +45,7 @@ export function readBill(b) {
     cover: b.essential_cover === undefined ? null : BigInt(b.essential_cover),
     settled: BigInt(b.settled ?? '0'),
     status: b.status ?? 'open',                    // settled | open | blocked
-    blocked: !!b.blocked,                          // restricted: no new credit or issuance
+    blocked: !!b.blocked,                          // restricted: no new credit and no bridging to agents (EnergyMint.restricted); own production is not held back
     // C8, decided by the owner on 12 December 2026: a household is never cut
     // off. `supply_stop` is true only for a company whose producer should stop
     // supplying; null means this Ledger does not say yet.
@@ -301,7 +301,7 @@ const WORDS = {
   // signers rather than the day-to-day operator (their D6 option D).
   ABOVE_OPERATOR_CAP: 'This limit is more than can be set day to day. It needs the ring\'s own signers, so it takes longer.',
   the_agent_signs_this_one: 'Only this agent can sign that: its key is its own, and this phone has never held it. Ask the agent to do it.',
-  BLOCKED_UNSETTLED_DEBT: 'Your electricity bill for {cycle} is not settled. Until it is, no new credit or issuance. Settle it to continue.',
+  BLOCKED_UNSETTLED_DEBT: 'Your electricity bill for {cycle} is not settled. Until it is, no new credit and no moving AVER to your agents. Settle it to continue.',
   ESSENTIAL_FIRST_CAP: 'Your electricity bill comes first: you can move at most {headroom} AVER to your agents now.',
   CEILING_EXCEEDED: 'This would take your agents above your limit of {ceiling} AVERa.',
   OVER_PERIOD_CAP: "Your agents have used their limit for this period ({ceiling} AVERa).",

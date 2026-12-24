@@ -156,13 +156,14 @@ export function PayPanel({ to, name, amount: fixed, onDone }) {
   const [amount, setAmount] = useState(fixed ?? '')
   const [text, setText] = useState(null)
   const [answer, setAnswer] = useState(null)
+  const [chk, setChk] = useState(null)
   const [state, setState] = useState(null)
   const micro = aver.toMicro(amount)
   const go = async (e) => {
     e?.preventDefault()
     setState({ step: '…' })
     try {
-      const done = await aver.pay(to, micro, `To ${name}`, (txt) => new Promise((resolve) => { setText(txt); setAnswer(() => resolve); setState(null) }))
+      const done = await aver.pay(to, micro, `To ${name}`, (txt, checked) => new Promise((resolve) => { setText(txt); setChk(checked ?? null); setAnswer(() => resolve); setState(null) }))
       setText(null)
       onDone(amount, done.operation_id)
     } catch (x) {
@@ -170,7 +171,7 @@ export function PayPanel({ to, name, amount: fixed, onDone }) {
       setState(x.message === 'cancelled' ? null : { error: refusal(x) })
     }
   }
-  if (text) return <Sign text={text} onAnswer={(ok) => answer(ok)} />
+  if (text) return <Sign text={text} checked={chk} onAnswer={(ok) => answer(ok)} />
   return (
     <form className="panel row" onSubmit={go}>
       <input className="field amount" inputMode="decimal" placeholder="AVER" value={amount} readOnly={!!fixed} onChange={(e) => setAmount(e.target.value)} />

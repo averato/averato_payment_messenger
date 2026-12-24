@@ -4,6 +4,7 @@
 // confirms by signing the account contract's own text, and after 3 days the
 // account answers to the new wallet. The old phone, if still in hand, can stop
 // it in those 3 days. Nothing of Averato's can move an account by itself.
+import { refusal } from '../lib/refusals.js'
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
 import * as aver from '../lib/aver.js'
@@ -11,7 +12,7 @@ import { t, fmtWhen } from '../lib/i18n.js'
 import Sign from './Sign.jsx'
 import * as session from '../lib/session.js'
 
-const why = (e) => String(e.code ?? e.message).replace(/_/g, ' ')
+const why = (e) => refusal(e)   // a known refusal in words (lib/refusals.js), otherwise its code
 const WALLET = /^0x[0-9a-fA-F]{40}$/
 
 export default function SecurityView({ s, onBack }) {

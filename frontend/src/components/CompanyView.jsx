@@ -4,6 +4,7 @@
 // code, until "Paid ✓". Owners also manage MERCHANT KEYS (each shown once),
 // WEBHOOKS (the secret shown once) and MEMBERS. None of this moves the
 // company's AVER: that is signed by the company's own wallet.
+import { refusal } from '../lib/refusals.js'
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
 import * as aver from '../lib/aver.js'
@@ -12,7 +13,7 @@ import Sign from './Sign.jsx'
 
 const ROLES = () => ({ owner: t('owner'), operator: t('operator'), viewer: t('viewer') })
 const listOf = (r, ...keys) => (Array.isArray(r) ? r : keys.map((k) => r?.[k]).find(Array.isArray) ?? [])
-const why = (e) => String(e.code ?? e.message).replace(/_/g, ' ')
+const why = (e) => refusal(e)   // a known refusal in words (lib/refusals.js), otherwise its code
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 export default function CompanyView({ onBack }) {

@@ -6,14 +6,14 @@ import Sign from './Sign.jsx'
 
 // My electricity (Payment Rings item M-2, the owner's order OD-6): this cycle's
 // consumption, the bill owed and still to come with its due date, the
-// interest-free essential credit line, and whether new issuance and credit are
+// interest-free essential credit line, and whether new credit and moving AVER to agents are
 // blocked. Settling it (M-3) is one signed operation that names what comes from
 // the person's money and what is drawn from the line; the Ledger settles
 // electricity before any money moves to agents (essential first, S-9/S-10).
 //
 // Wording follows the rings' rules (FI-04): no fee, no charge, no penalty, no
 // "late"; credit always says interest-free; lateness only as "no new credit or
-// issuance until it is settled".
+// credit until it is settled" (EnergyMint: restricted means no new credit and no bridge_in; a person's own production is not held back).
 //
 // Only the person sees any of this (C3). The Ledger serves it for the signed-in
 // account alone; our server only relays, and keeps nothing.
@@ -131,10 +131,10 @@ export default function ElectricityView({ onBack, onSettled }) {
 
           {b.blocked && (
             <div className="card">
-              <b>{t('No new credit or issuance until it is settled')}</b>
+              <b>{t('No new credit until it is settled')}</b>
               <p className="faint">{rings.maySupplyStop(b)
-                ? t('Your electricity for an earlier cycle is not settled. Nothing is added for the delay, and your payments continue. New credit and new AVER from your own production wait until it is settled — and your producer may also stop supplying you until then.')
-                : t('Your electricity for an earlier cycle is not settled. Nothing is added for the delay, your payments continue and your electricity keeps flowing. New credit and new AVER from your own production wait until it is settled.')}</p>
+                ? t('Your electricity for an earlier cycle is not settled. Nothing is added for the delay, and your payments continue. New credit and moving AVER to your agents wait until it is settled — and your producer may also stop supplying you until then.')
+                : t('Your electricity for an earlier cycle is not settled. Nothing is added for the delay, your payments continue and your electricity keeps flowing. New credit and moving AVER to your agents wait until it is settled.')}</p>
             </div>
           )}
 

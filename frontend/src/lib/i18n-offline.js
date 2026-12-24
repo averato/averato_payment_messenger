@@ -1,5 +1,7 @@
 // Paying without a network: the purse, the note and the code.
 export const BG = {
+  "There is not enough AVER in the account to pay this. Nothing was paid. Add AVER to the account, then try again.": "В сметката няма достатъчно AVER, за да се плати това. Нищо не е платено. Добавете AVER в сметката и опитайте отново.",
+  "The chain did not answer, so nothing was done. Try again in a minute.": "Веригата не отговори, затова нищо не е направено. Опитайте отново след минута.",
   "AVER bought": "Купени AVER",
   "AVER sold": "Продадени AVER",
   "Account move cancelled": "Преместването на сметката е отменено",
@@ -519,6 +521,8 @@ export const BG = {
 }
 
 export const RU = {
+  "There is not enough AVER in the account to pay this. Nothing was paid. Add AVER to the account, then try again.": "На счёте недостаточно AVER для этой оплаты. Ничего не оплачено. Пополните счёт AVER и попробуйте снова.",
+  "The chain did not answer, so nothing was done. Try again in a minute.": "Цепочка не ответила, поэтому ничего не сделано. Попробуйте через минуту.",
   "AVER bought": "Куплены AVER",
   "AVER sold": "Проданы AVER",
   "Account move cancelled": "Перенос учётной записи отменён",
@@ -1038,6 +1042,8 @@ export const RU = {
 }
 
 export const DE = {
+  "There is not enough AVER in the account to pay this. Nothing was paid. Add AVER to the account, then try again.": "Auf dem Konto sind nicht genug AVER, um das zu bezahlen. Es wurde nichts bezahlt. Laden Sie AVER auf das Konto und versuchen Sie es erneut.",
+  "The chain did not answer, so nothing was done. Try again in a minute.": "Die Chain hat nicht geantwortet, daher wurde nichts getan. Versuchen Sie es in einer Minute erneut.",
   "AVER bought": "AVER gekauft",
   "AVER sold": "AVER verkauft",
   "Account move cancelled": "Kontoumzug abgebrochen",
@@ -1557,6 +1563,8 @@ export const DE = {
 }
 
 export const RO = {
+  "There is not enough AVER in the account to pay this. Nothing was paid. Add AVER to the account, then try again.": "Nu sunt destui AVER în cont pentru a plăti aceasta. Nu s-a plătit nimic. Adăugați AVER în cont, apoi încercați din nou.",
+  "The chain did not answer, so nothing was done. Try again in a minute.": "Lanțul nu a răspuns, deci nu s-a făcut nimic. Încercați din nou peste un minut.",
   "AVER bought": "AVER cumpărați",
   "AVER sold": "AVER vânduți",
   "Account move cancelled": "Mutarea contului a fost anulată",

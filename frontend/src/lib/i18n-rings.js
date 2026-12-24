@@ -3,6 +3,10 @@
 // docs/OPERATION_TEXTS.md §3, whose Bulgarian is the rings specification's own.
 
 export const BG = {
+  "No new credit until it is settled": "Без нов кредит, докато не бъде платено",
+  "Your electricity for an earlier cycle is not settled. Nothing is added for the delay, and your payments continue. New credit and moving AVER to your agents wait until it is settled — and your producer may also stop supplying you until then.": "Токът ви за предишен цикъл не е платен. Нищо не се добавя за забавянето и плащанията ви продължават. Нов кредит и прехвърляне на AVER към агентите ви изчакват, докато не бъде платен — и доставчикът ви може да спре доставката дотогава.",
+  "Your electricity for an earlier cycle is not settled. Nothing is added for the delay, your payments continue and your electricity keeps flowing. New credit and moving AVER to your agents wait until it is settled.": "Токът ви за предишен цикъл не е платен. Нищо не се добавя за забавянето, плащанията ви продължават и токът ви не спира. Нов кредит и прехвърляне на AVER към агентите ви изчакват, докато не бъде платен.",
+  "Your electricity bill for {cycle} is not settled. Until it is, no new credit and no moving AVER to your agents. Settle it to continue.": "Сметката ви за ток за {cycle} не е платена. Докато не бъде, няма нов кредит и прехвърляне на AVER към агентите ви. Платете я, за да продължите.",
   "Ask again": "Попитай отново",
   "The chain did not answer just now, so some of this may be missing rather than empty.": "Веригата не отговори току-що, така че част от това може да липсва, а не да е празно.",
   "Only this agent can sign that: its key is its own, and this phone has never held it. Ask the agent to do it.": "Само този агент може да подпише това: ключът е негов и този телефон никога не го е държал. Помолете агента да го направи.",
@@ -75,6 +79,10 @@ export const BG = {
 }
 
 export const RU = {
+  "No new credit until it is settled": "Без нового кредита, пока не оплачено",
+  "Your electricity for an earlier cycle is not settled. Nothing is added for the delay, and your payments continue. New credit and moving AVER to your agents wait until it is settled — and your producer may also stop supplying you until then.": "Электричество за прошлый цикл не оплачено. За задержку ничего не начисляется, ваши платежи продолжаются. Новый кредит и перевод AVER вашим агентам ждут оплаты — а поставщик может до тех пор прекратить поставку.",
+  "Your electricity for an earlier cycle is not settled. Nothing is added for the delay, your payments continue and your electricity keeps flowing. New credit and moving AVER to your agents wait until it is settled.": "Электричество за прошлый цикл не оплачено. За задержку ничего не начисляется, платежи продолжаются, электричество не отключается. Новый кредит и перевод AVER вашим агентам ждут оплаты.",
+  "Your electricity bill for {cycle} is not settled. Until it is, no new credit and no moving AVER to your agents. Settle it to continue.": "Счёт за электричество за {cycle} не оплачен. Пока он не оплачен, нет нового кредита и перевода AVER вашим агентам. Оплатите его, чтобы продолжить.",
   "Ask again": "Спросить снова",
   "The chain did not answer just now, so some of this may be missing rather than empty.": "Цепочка сейчас не ответила, поэтому часть этого может отсутствовать, а не быть пустой.",
   "Only this agent can sign that: its key is its own, and this phone has never held it. Ask the agent to do it.": "Подписать это может только сам агент: ключ принадлежит ему, и этот телефон никогда его не держал. Попросите агента.",
@@ -147,6 +155,10 @@ export const RU = {
 }
 
 export const DE = {
+  "No new credit until it is settled": "Kein neuer Kredit, bis sie beglichen ist",
+  "Your electricity for an earlier cycle is not settled. Nothing is added for the delay, and your payments continue. New credit and moving AVER to your agents wait until it is settled — and your producer may also stop supplying you until then.": "Ihr Strom aus einem früheren Zyklus ist nicht beglichen. Für die Verzögerung wird nichts aufgeschlagen, und Ihre Zahlungen laufen weiter. Neuer Kredit und das Übertragen von AVER an Ihre Agenten warten, bis er beglichen ist — und Ihr Erzeuger darf Sie bis dahin auch nicht mehr beliefern.",
+  "Your electricity for an earlier cycle is not settled. Nothing is added for the delay, your payments continue and your electricity keeps flowing. New credit and moving AVER to your agents wait until it is settled.": "Ihr Strom aus einem früheren Zyklus ist nicht beglichen. Für die Verzögerung wird nichts aufgeschlagen, Ihre Zahlungen laufen weiter und Ihr Strom fließt weiter. Neuer Kredit und das Übertragen von AVER an Ihre Agenten warten, bis er beglichen ist.",
+  "Your electricity bill for {cycle} is not settled. Until it is, no new credit and no moving AVER to your agents. Settle it to continue.": "Ihre Stromrechnung für {cycle} ist nicht beglichen. Bis dahin kein neuer Kredit und kein Übertragen von AVER an Ihre Agenten. Begleichen Sie sie, um fortzufahren.",
   "Ask again": "Erneut fragen",
   "The chain did not answer just now, so some of this may be missing rather than empty.": "Die Kette hat gerade nicht geantwortet, daher fehlt hier vielleicht etwas, statt leer zu sein.",
   "Only this agent can sign that: its key is its own, and this phone has never held it. Ask the agent to do it.": "Das kann nur dieser Agent unterschreiben: Der Schlüssel gehört ihm, und dieses Telefon hat ihn nie gehalten. Bitten Sie den Agenten darum.",
@@ -219,6 +231,10 @@ export const DE = {
 }
 
 export const RO = {
+  "No new credit until it is settled": "Fără credit nou până nu este achitată",
+  "Your electricity for an earlier cycle is not settled. Nothing is added for the delay, and your payments continue. New credit and moving AVER to your agents wait until it is settled — and your producer may also stop supplying you until then.": "Curentul pentru un ciclu anterior nu este achitat. Nu se adaugă nimic pentru întârziere, iar plățile continuă. Creditul nou și mutarea AVER către agenții dvs. așteaptă până la achitare — iar producătorul poate opri livrarea până atunci.",
+  "Your electricity for an earlier cycle is not settled. Nothing is added for the delay, your payments continue and your electricity keeps flowing. New credit and moving AVER to your agents wait until it is settled.": "Curentul pentru un ciclu anterior nu este achitat. Nu se adaugă nimic pentru întârziere, plățile continuă și curentul nu se oprește. Creditul nou și mutarea AVER către agenții dvs. așteaptă până la achitare.",
+  "Your electricity bill for {cycle} is not settled. Until it is, no new credit and no moving AVER to your agents. Settle it to continue.": "Factura de curent pentru {cycle} nu este achitată. Până atunci, fără credit nou și fără mutarea AVER către agenții dvs. Achitați-o pentru a continua.",
   "Ask again": "Întreabă din nou",
   "The chain did not answer just now, so some of this may be missing rather than empty.": "Lanțul nu a răspuns acum, așa că o parte din acestea pot lipsi, nu să fie goale.",
   "Only this agent can sign that: its key is its own, and this phone has never held it. Ask the agent to do it.": "Doar acest agent poate semna: cheia este a lui, iar acest telefon nu a deținut-o niciodată. Rugați agentul să o facă.",

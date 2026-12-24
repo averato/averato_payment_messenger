@@ -97,7 +97,16 @@ export async function pay(to, micro, purpose, confirm) {
     await new Promise((r) => setTimeout(r, 250))
     full = await call('GET', `/operations/${op.operation_id}`)
   }
-  if (!(await confirm(full.message))) {
+  // Read from the transaction itself, as every other signature is (signOp): a plain payment was the one
+  // that showed only the server's text (found in testing, 24 Dec). One whose signature would not belong to
+  // it is refused here, before anyone is asked.
+  await txcheck.refreshIfUnknown(full.tx)
+  const checked = txcheck.check({ tx: full.tx, message: full.message, sign_bytes: full.sign_bytes, auth: full.auth, claimed: full })
+  if (checked.ok === false) {
+    await call('POST', `/operations/${op.operation_id}/cancel`, {}).catch(() => {})
+    throw Object.assign(new Error(checked.why), { code: checked.why })
+  }
+  if (!(await confirm(full.message, checked))) {
     await call('POST', `/operations/${op.operation_id}/cancel`, {}).catch(() => {})
     throw new Error('cancelled')
   }
